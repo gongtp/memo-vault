@@ -12,6 +12,29 @@ const account={id:1,name:'测试账号',username:'me',password:'account-secret',
 function note(){const n=newNote();n.title='note-secret';n.blocks[0].text='独立笔记';return n;}
 async function fixture(){const store=new Store(),vault=new ModuleVault(store);await vault.load();return {store,vault};}
 
+test('预建标签按名称复用，能按 ID 关联笔记，未使用标签随加密、重开与备份保留',async()=>{
+ const {vault,store}=await fixture();
+ const [work,duplicate]=await Promise.all([vault.createTag(' Work '),vault.createTag('work')]);
+ assert.equal(work.name,'Work');assert.deepEqual(duplicate,work);assert.deepEqual(vault.noteData,{notes:[],tags:[work]});
+ const empty=await vault.createTag('待整理');
+ const record=note();record.tagIds=[work.id];await vault.saveNote(record);
+ await vault.unlock(DEFAULT_PASSWORD,'settings');await vault.setModuleLock('notes',true,DEFAULT_PASSWORD);
+ const reopened=new ModuleVault(store);await reopened.load();await assert.rejects(reopened.createTag('应当锁定'),LockedError);
+ await reopened.unlock(DEFAULT_PASSWORD,'settings');
+ assert.deepEqual(reopened.noteData,{tags:[work,empty],notes:[record]});
+ const backup=parseBackupFile(await reopened.exportFile());
+ const {vault:target}=await fixture();await target.unlock(DEFAULT_PASSWORD,'settings');
+ await target.importPrepared(await target.stageImport(backup,DEFAULT_PASSWORD));assert.deepEqual(target.noteData,reopened.noteData);
+});
+
+test('无效名称与标签存储失败均不写入空标签，恢复后可重试',async()=>{
+ const {vault,store}=await fixture();
+ for(const name of ['', '  ', '工，作','x'.repeat(21)])await assert.rejects(vault.createTag(name),/标签名称/);
+ store.fail=true;await assert.rejects(vault.createTag('出行'),/保存失败/);
+ assert.deepEqual(vault.noteData,{notes:[],tags:[]});assert.deepEqual(store.value.notes,{notes:[],tags:[]});
+ store.fail=false;const tag=await vault.createTag('出行');assert.deepEqual(vault.noteData.tags,[tag]);
+});
+
 test('Markdown 与普通笔记、账号共同备份恢复，并在加密模式下保留源码类型',async()=>{
  const {vault}=await fixture();await vault.unlock(DEFAULT_PASSWORD);await vault.save([account]);const plain=note(),md=newMarkdown('# Markdown\n\n**原文**','MD 测试');await vault.saveNote(plain);await vault.saveNote(md);
  await vault.setModuleLock('notes',true,DEFAULT_PASSWORD);vault.lock();await vault.unlock(DEFAULT_PASSWORD,'settings');assert.equal(documentText(vault.noteData.notes.find(n=>n.id===md.id)),documentText(md));

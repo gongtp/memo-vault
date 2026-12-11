@@ -1,4 +1,4 @@
-import {validateNoteData,pruneNoteData} from './notes-model.mjs';
+import {validateNoteData,pruneNoteData,getOrCreateNoteTag} from './notes-model.mjs';
 // All persisted/exported account data is inside one authenticated ciphertext.
 export const MAX_FILE_BYTES = 8 * 1024 * 1024;
 export const ITERATIONS = 600000;
@@ -222,12 +222,7 @@ export class VaultSession {
   saveNote(note,tagNames){
     const snapshot=structuredClone(note),names=tagNames===undefined?undefined:[...tagNames];
     return this.mutateNotes(data=>{
-      if(names){
-        snapshot.tagIds=[...new Set(names.map(name=>name.trim()).filter(Boolean).map(name=>{
-          let tag=data.tags.find(t=>t.name.toLocaleLowerCase()===name.toLocaleLowerCase());
-          if(!tag){tag={id:crypto.randomUUID(),name};data.tags.push(tag);}return tag.id;
-        }))];
-      }
+      if(names)snapshot.tagIds=[...new Set(names.map(name=>name.trim()).filter(Boolean).map(name=>getOrCreateNoteTag(data.tags,name).id))];
       const index=data.notes.findIndex(n=>n.id===snapshot.id);
       if(index<0)data.notes.push(snapshot);else data.notes[index]=snapshot;
       return data;

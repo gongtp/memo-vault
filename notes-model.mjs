@@ -49,6 +49,14 @@ export function renderMarkdown(source){
  }
  return out.join('');
 }
+export function markdownExcerpt(source){
+ // Only renderer-generated tags reach this step. Keep inline words together
+ // and separate neighboring blocks and table cells in the single-line summary.
+ const html=renderMarkdown(source.slice(0,2048));
+ const text=html.replace(/<br>|<hr>|<\/(?:h[1-6]|p|li|blockquote|pre|th|td)>/g,' ').replace(/<[^>]+>/g,'');
+ const entities={amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"};
+ return text.replace(/&(amp|lt|gt|quot|#39);/g,(_,entity)=>entities[entity]).replace(/\s+/g,' ').trim().slice(0,200);
+}
 export function normalizeDocuments(data){return {...data,notes:data.notes.map(n=>({...n,archivedAt:null,deletedAt:null}))};}
 export function documentText(note){return note.sections?sectionsText(note.sections):note.table?tableText(note.table):note.blocks.map(b=>b.type==='checklist'?`${b.checked?'☑':'☐'} ${b.text}`:b.type==='bullet'?`• ${b.text}`:b.text).join('\n');}
 export function documentBlocks(text){
@@ -61,6 +69,16 @@ export function documentBlocks(text){
  }
  flush();return blocks.length?blocks:[{id:crypto.randomUUID(),type:'text',text:''}];
 }
+export function getOrCreateNoteTag(tags,name){
+ const label=typeof name==='string'?name.trim():'';
+ if(!label||label.length>20||/[,，]/.test(label))throw Error('标签名称须为 1 至 20 个字符，且不能包含逗号。');
+ const key=label.toLocaleLowerCase();
+ const existing=tags.find(tag=>tag.name.toLocaleLowerCase()===key);
+ if(existing)return existing;
+ const tag={id:crypto.randomUUID(),name:label};
+ tags.push(tag);
+ return tag;
+}
 export function validateNoteData(value={notes:[],tags:[]}){
  if(!value||!Array.isArray(value.notes)||!Array.isArray(value.tags)||value.notes.length>10000||value.tags.length>500)throw Error('笔记或标签数据无效，最多 10,000 篇笔记、500 个标签。');
  const string=(v,max)=>{if(typeof v!=='string'||v.length>max)throw Error('笔记文字过长或格式无效。');return v;};
@@ -68,7 +86,9 @@ export function validateNoteData(value={notes:[],tags:[]}){
  const time=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString()!==v)throw Error('笔记时间无效。');return v;};
  const unique=values=>{if(new Set(values).size!==values.length)throw Error('笔记或标签编号重复。');};
  const tags=value.tags.map(t=>{const name=string(t?.name,20).trim();if(!name||/[,，]/.test(name))throw Error('标签名称不能为空或包含逗号。');return {id:id(t.id),name};});
- unique(tags.map(t=>t.id));unique(tags.map(t=>t.name.toLocaleLowerCase()));const tagIds=new Set(tags.map(t=>t.id));
+ unique(tags.map(t=>t.id));
+ if(new Set(tags.map(t=>t.name.toLocaleLowerCase())).size!==tags.length)throw Error('标签名称已存在。');
+ const tagIds=new Set(tags.map(t=>t.id));
  const notes=value.notes.map(n=>{
   if(n?.format!==undefined&&n.format!=='markdown')throw Error('不支持的文档类型。');
   if(n?.format==='markdown'&&(n.sections!==undefined||n.table!==undefined||n.blocks?.length!==1||n.blocks[0]?.type!=='text'))throw Error('Markdown 文档必须保存为独立源码。');

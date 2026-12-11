@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="42" fill="#5355dc"/><path d="M40 120V68h17v7c9-12 28-12 37 1 13-15 38-12 38 13v31h-17V91c0-16-17-15-17 1v28H80V91c0-16-22-15-22 1v28Z" fill="white"/><circle cx="145" cy="119" r="8" fill="#b7f2d1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Memo Vault · 钥匙叠页</title>
+  <rect width="256" height="256" rx="56" fill="#173E38"/>
+  <!-- Only the exposed lower-left edge of the rear sheet is drawn. -->
+  <path d="M62 75v105q0 14 14 14h113q-2 9-15 9H68q-15 0-15-15V90q0-10 9-15Z" fill="#7FB69C"/>
+  <path d="M79 49h91l32 32v94q0 14-14 14H79q-15 0-15-15V64q0-15 15-15Z" fill="#E7F0DF"/>
+  <path d="M170 49v24q0 8 8 8h24Z" fill="#96B39F"/>
+  <path d="M125 116h56v14h-5v9h-9v-9h-8v13h-10v-13h-24Z" fill="#173E38"/>
+  <circle cx="108" cy="123" r="24" fill="#173E38"/>
+  <circle cx="108" cy="123" r="11" fill="#E7F0DF"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="0 0 420 160">
+  <title>湖岸等高线</title>
+  <rect width="420" height="160" fill="#f4f4e9"/>
+
+  <!-- Tea hills, with contours falling away towards the lakeshore. -->
+  <path fill="#deead9" d="M0 0h188c-6 17-32 27-45 38-13 12-15 25-31 33-19 9-42 6-55 20-15 16-9 34-29 48L0 153Z"/>
+  <g fill="none" stroke="#b9d0b7" stroke-width=".85">
+    <path d="M-8 138c31-8 36-26 44-45 9-23 27-28 50-32 28-4 36-13 47-31 11-16 28-20 38-35"/>
+    <path d="M-6 125c25-8 27-24 35-43 10-21 30-26 52-30 23-5 35-15 43-29 10-15 21-20 26-29"/>
+    <path d="M-5 108c15-10 18-24 24-37 7-17 29-24 51-28 27-5 35-15 43-30 5-10 12-15 17-19"/>
+    <path d="M-8 92C1 80 4 66 10 59c11-12 33-20 50-23 22-4 34-15 43-39"/>
+    <path d="M-4 62c12-17 32-22 54-28 19-5 32-17 37-39"/>
+    <path d="M-5 46c12-9 28-15 46-20C60 21 68 12 73-5"/>
+    <path d="M-5 32c18-10 27-10 41-16 13-5 18-12 23-21"/>
+  </g>
+  <path fill="#e2ebdb" d="M61 160c7-18 20-29 33-36 18-10 25-25 41-30 17-7 34-2 45 6 10 7 20 18 19 28-2 14-11 22-12 32Z"/>
+  <g fill="none" stroke="#cadac1" stroke-width="1">
+    <path d="M77 163c2-15 16-24 30-32 15-9 20-23 36-27 15-5 32-1 41 11 9 12 6 20-2 30-2 3-4 9-4 17"/>
+    <path d="M93 164c4-16 20-21 31-32 8-9 15-17 29-18 13-1 22 7 23 15 1 13-13 17-14 35"/>
+    <path d="M110 164c6-12 19-17 28-29 7-9 17-12 23-8 7 5 1 11-5 16-8 6-10 11-11 21"/>
+  </g>
+
+  <!-- Pale local streets and two junctions. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs><path id="trails"
+      d="M-4 153c34-5 49-28 71-39 32-16 58-20 79-41 25-25 49-25 74-49l33-29 M106 166c13-22 27-28 50-40 16-8 28-21 44-25 26-7 41-16 54-36 M52 78c19 7 21 25 33 33 21 15 48 12 67 18 24 9 37 23 41 36 M183-4c2 15 2 27 9 37 12 19 35 20 45 38 9 17 10 35 31 46"/></defs>
+    <use href="#trails" stroke="#dbdfcc" stroke-width="4.4"/>
+    <use href="#trails" stroke="#fffdf5" stroke-width="2.4"/>
+  </g>
+
+  <!-- The near shore and a pair of small islands. -->
+  <path fill="#c6e7e4" stroke="#9dcac2" stroke-width="1.3"
+    d="M273-5c9 16 4 30-4 41-11 14-24 19-28 33-4 11 9 22 15 31 7 12 0 23 10 34 11 13 33 14 47 31h111V-5Z"/>
+  <g fill="none" stroke="#a6d3cf" stroke-width=".9">
+    <path d="M283-5c8 18 3 33-7 46-11 15-25 21-24 32 0 9 13 21 15 30 4 12 1 21 12 30 15 13 35 16 48 32"/>
+    <path d="M294-5c7 20 1 37-10 52-9 12-21 20-20 28 1 8 11 17 13 26"/>
+  </g>
+  <path fill="#dfecdc" stroke="#a8cec2" d="M327 61c3-5 11-8 17-7 5 1 7 4 7 7-1 5-8 5-12 7-6 2-9 5-13 3-3-3-1-7 1-10Z"/>
+  <path fill="#e5ecda" stroke="#a8cec2" d="M369 101c6-3 18-3 21 2 2 4-5 5-11 5-5 1-12 2-14-1-1-2 1-4 4-6Z"/>
+
+  <!-- A single walking route with clearly legible start and finish. -->
+  <path id="walk" fill="none" stroke="#fffdf6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M69 115c13-6 25-11 38-14 12-3 18-7 26-14l21-18c9-8 22-11 30-11 11 0 16 7 27 9l28 5"/>
+  <path fill="none" stroke="#236e61" stroke-width="3" stroke-linecap="round" d="M69 115c13-6 25-11 38-14 12-3 18-7 26-14l21-18c9-8 22-11 30-11 11 0 16 7 27 9l28 5"/>
+  <circle cx="69" cy="115" r="5" fill="#fffdf5" stroke="#236e61" stroke-width="2.5"/>
+  <circle cx="239" cy="72" r="5.5" fill="#236e61" stroke="#fffdf5" stroke-width="2.5"/>
+</svg>

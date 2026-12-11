@@ -8,7 +8,7 @@ const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=ut
 const publicFiles=new Set(appFiles.map(file=>'/'+file));
 const base=process.argv[3]??'/';
 if(!/^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(base))throw Error('Base must be / or a directory path such as /memo-vault/');
-types['.webmanifest']='application/manifest+json';types['.png']='image/png';
+types['.webmanifest']='application/manifest+json';types['.png']='image/png';types['.webp']='image/webp';
 const server=createServer(async(req,res)=>{
  try {
   const incoming=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

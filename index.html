@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7fb">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="apple-mobile-web-app-title" content="Memo Vault">
@@ -13,43 +13,78 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles-paper.css">
+  <link rel="stylesheet" href="./styles-home.css">
+  <link rel="stylesheet" href="./styles-accounts.css">
+  <link rel="stylesheet" href="./styles-notes.css">
   <script src="./app.js" type="module"></script>
   <script src="./offline.js" type="module"></script>
 </head>
 <body class="is-locked">
-  <section class="gate-shell" id="gate" aria-labelledby="gate-title"><div class="gate-card"><div class="lock-emblem"><i data-icon="lock"></i></div><span class="eyebrow">MEMO VAULT · YOUR PRIVATE SPACE</span><h1 id="gate-title">正在读取本地信息库…</h1><p id="gate-note">程序与数据分开，只有你持有主密码。</p><form id="gate-form"><label>主密码<input id="master-password" type="password" autocomplete="current-password" required maxlength="1024" disabled></label><p id="gate-error" class="inline-error" role="alert"></p><button id="gate-submit" class="button primary" disabled>请稍候</button></form><p class="gate-hint">主密码无法找回。请使用独特的长口令，并妥善保管加密备份。</p></div></section>
-  <aside class="sidebar">
-    <a class="brand" href="#accounts"><span class="brand-mark">m<span>·</span></span><span>Memo Vault<small>我的个人信息库</small></span></a>
-    <div class="workspace"><span class="avatar">我</span><span>我的私人空间<small>Personal workspace</small></span><span class="workspace-dot"></span></div>
-    <div class="nav-label">工作空间</div>
-    <nav id="desktop-nav">
-      <button data-page="overview"><i data-icon="grid"></i>空间概览</button>
-      <button class="active" data-page="accounts"><i data-icon="key"></i>账号管理<span class="nav-count" id="nav-count">0</span></button>
-      <button data-page="notes"><i data-icon="note"></i>日常笔记</button>
-    </nav>
-    <div class="nav-label module-label">更多可能<span>+</span></div>
-
-    <div class="upcoming"><i data-icon="card"></i>订阅管理<span>规划中</span></div>
-    <div class="upcoming"><i data-icon="folder"></i>个人资料<span>规划中</span></div>
-    <div class="sidebar-bottom">
-      <div class="private-card"><i data-icon="shield"></i><strong>只属于你的空间</strong><p>从一个账号开始，<br>让重要信息井然有序。</p><span>LOCAL FIRST <b>↗</b></span></div>
-      <button class="nav-setting" data-page="settings"><i data-icon="settings"></i>设置与备份</button>
-      <div class="version">MEMO VAULT <span>本地加密 v0.4</span></div>
-    </div>
-  </aside>
+  <section class="gate-shell" id="gate" aria-labelledby="gate-title"><div class="gate-card"><img class="gate-logo" src="./icon.svg" width="48" height="48" alt="Memo Vault"><h1 id="gate-title">正在读取本地信息库…</h1><p id="gate-note">程序与数据分开，只有你持有主密码。</p><form id="gate-form"><label>主密码<input id="master-password" type="password" autocomplete="current-password" required maxlength="1024" disabled></label><p id="gate-error" class="inline-error" role="alert"></p><button id="gate-submit" class="button primary" disabled>请稍候</button></form><p class="gate-hint">主密码无法找回。请使用独特的长口令，并妥善保管加密备份。</p></div></section>
   <main>
-    <header class="topbar"><div class="breadcrumb">我的空间 <span>/</span> <b id="crumb">账号管理</b></div><div class="top-actions"><span class="demo-pill"><span></span>本地信息库</span><button class="icon-button" id="help" aria-label="查看安全说明"><i data-icon="help"></i></button><span class="avatar small">我</span></div></header>
+    <header class="topbar">
+      <button class="masthead-brand" data-page="overview" aria-label="Memo Vault 工作台" title="Memo Vault 工作台"><img class="brand-icon" src="./icon.svg" width="30" height="30" alt=""><span>Memo Vault</span></button>
+      <nav id="desktop-nav" aria-label="主导航">
+        <button data-page="overview" aria-label="工作台" title="工作台"><i data-icon="grid"></i><span>工作台</span></button>
+        <button data-page="accounts" aria-label="账号档案" title="账号档案"><i data-icon="key"></i><span>账号档案</span><span class="nav-count" id="nav-count"></span></button>
+        <button data-page="notes" aria-label="笔记簿" title="笔记簿"><i data-icon="note"></i><span>笔记簿</span></button>
+        <button data-page="settings" aria-label="设置" title="设置"><i data-icon="settings"></i><span>设置</span></button>
+      </nav>
+      <button class="local-help" id="help" aria-label="本机存储，查看安全说明" title="查看本机存储说明"><i data-icon="shield"></i><span>本机存储</span></button>
+      <button class="shell-collapse" id="shell-collapse" type="button" aria-label="收起导航" title="收起导航" aria-controls="desktop-nav" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg><span>收起导航</span></button>
+    </header>
     <div class="content" id="page-content"></div>
   </main>
-  <nav class="mobile-nav"><button data-page="overview"><i data-icon="grid"></i>概览</button><button class="active" data-page="accounts"><i data-icon="key"></i>账号</button><button data-page="notes"><i data-icon="note"></i>笔记</button><button data-page="settings"><i data-icon="settings"></i>设置</button></nav>
-  <dialog id="account-dialog" aria-labelledby="form-title"><form id="account-form"><div class="dialog-heading"><div><span class="eyebrow">YOUR DIGITAL LIFE</span><h2 id="form-title">添加一个账号</h2></div><button type="button" class="icon-button" id="close-form" aria-label="关闭">×</button></div><div class="account-form-body"><p class="form-note">账号内容仅在设备本地加密保存。切后台后锁定，解锁可继续编辑；关闭或刷新页面会丢失未保存内容。</p><label>平台名称<input name="name" placeholder="例如：GitHub" required maxlength="60"></label><label>登录账号<input name="username" placeholder="邮箱、手机号或用户名" required maxlength="120"></label><div class="form-grid"><label><span class="field-label-row">所属分类<button class="manage-options" type="button" data-manage-options="categories" aria-label="管理所属分类">管理</button></span><select name="category" aria-label="所属分类" hidden></select><button type="button" id="form-category-button" class="form-category-button">未分类</button></label><label><span class="field-label-row">登录方式<button class="manage-options" type="button" data-manage-options="methods" aria-label="管理登录方式">管理</button></span><select name="method" aria-label="登录方式"></select></label></div><label>密码<input name="password" type="password" autocomplete="off" placeholder="第三方登录可留空" maxlength="200"></label><label>手机号<input name="phone" type="tel" autocomplete="off" placeholder="可填写国家区号，留空也可以" maxlength="40"></label><label>网站地址<input name="url" type="url" placeholder="https://example.com" maxlength="500"></label><label>备注<textarea name="note" placeholder="记录账号用途或其他提示…" rows="3" maxlength="1000"></textarea></label><label class="checkbox-label"><input type="checkbox" name="favorite">设为常用账号</label><p id="save-error" class="inline-error" role="alert"></p></div><div class="form-footer"><button type="button" class="button secondary" id="cancel-form">取消</button><button class="button primary" type="submit">加密并保存</button></div></form></dialog>
-  <dialog id="reauth-dialog" aria-labelledby="reauth-title"><form id="reauth-form"><div class="dialog-heading"><div><span class="eyebrow">VERIFY IT IS YOU</span><h2 id="reauth-title">验证主密码</h2></div><button class="icon-button" type="button" id="cancel-reauth" aria-label="取消验证">×</button></div><p id="reauth-note" class="form-note"></p><label>主密码<input id="reauth-password" type="password" autocomplete="current-password" required maxlength="1024"></label><p id="reauth-error" class="inline-error" role="alert"></p><button id="reauth-submit" class="button primary" type="submit">验证并继续</button><button id="verified-copy" class="button primary" type="button" hidden>复制密码</button><p class="gate-hint">每次操作单独验证。复制后请留意系统剪贴板中的敏感内容。</p></form></dialog>
-  <dialog id="change-password-dialog" aria-labelledby="change-password-title"><form id="change-password-form"><div class="dialog-heading"><div><span class="eyebrow">MAKE THIS SPACE YOURS</span><h2 id="change-password-title">修改主密码</h2></div><button type="button" class="icon-button" id="cancel-change-password" aria-label="取消修改主密码">×</button></div><p class="form-note">新密码只输入一次，至少 8 个字符。修改后本设备数据会重新加密，以前导出的备份仍需使用旧密码。</p><label>新主密码<input id="new-master-password" type="password" autocomplete="new-password" required minlength="8" maxlength="1024"></label><p id="change-password-error" class="inline-error" role="alert"></p><button class="button primary" type="submit">修改并重新加密</button></form></dialog>
-  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"><div class="dialog-heading"><div><span class="eyebrow">ACCOUNT MANAGEMENT</span><h2 id="delete-title">确认删除这个账号？</h2></div><button class="icon-button" type="button" id="close-delete" aria-label="关闭删除确认">×</button></div><div class="delete-account-summary"><strong id="delete-account-name"></strong><small id="delete-account-username"></small></div><p id="delete-description" class="gate-hint">将从本设备的信息库中删除此账号，无法在应用内撤销。已导出的备份文件不受影响。</p><p id="delete-error" class="inline-error" role="alert"></p><div class="form-footer"><button class="button secondary" id="cancel-delete" type="button" autofocus>取消</button><button class="button danger" id="confirm-delete" type="button">确认删除</button></div></dialog>
-  <dialog id="category-picker" class="category-sheet" aria-labelledby="category-picker-title"><div class="sheet-handle" aria-hidden="true"></div><div class="dialog-heading"><button type="button" id="category-back" class="icon-button" aria-label="返回分类选择" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><h2 id="category-picker-title">选择分类</h2><button type="button" id="category-manage" class="sheet-text-action">管理</button><button type="button" class="icon-button" id="close-category-picker" aria-label="关闭分类选择"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p id="category-sheet-hint" class="sheet-hint" hidden>调整分类，不影响已有账号</p><div id="category-browse"><div class="category-search" hidden><input type="search" id="category-search" placeholder="搜索分类" aria-label="搜索分类"></div><div id="category-tree"></div><div class="category-sheet-footer"><p id="category-select-hint">选择一级分类可查看其全部账号</p><button id="sheet-new-category" type="button" class="button secondary" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建一级分类</span></button></div></div><form id="category-editor-form" hidden><label>分类名称<input id="category-name" required maxlength="40" autocomplete="off"></label><label>上级分类<select id="category-parent"></select></label><p class="gate-hint">选择“无上级”放在第一层。修改名称或移动分类，关联账号会保留。</p><p id="category-error" class="inline-error" role="alert"></p><div class="form-footer"><button class="button primary" type="submit">保存分类</button></div></form><div id="category-actions" hidden><p id="category-action-name"></p><button type="button" class="category-menu-action" id="category-rename">编辑名称与位置 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="category-menu-action" id="category-delete">删除分类 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div id="category-delete-confirm" hidden><p>删除后无法撤销，确认删除这个空分类？</p><button type="button" class="button danger" id="category-delete-save">确认删除</button></div><p id="category-action-error" class="inline-error" role="alert"></p></div></dialog>
-<dialog id="options-dialog" aria-labelledby="options-title"><div class="dialog-heading"><h2 id="options-title">管理选项</h2><button class="icon-button" type="button" id="close-options" aria-label="关闭选项管理">×</button></div><div class="filters option-tabs"><button class="filter active" id="option-kind-categories" type="button" data-option-kind="categories">所属分类</button><button class="filter" id="option-kind-methods" type="button" data-option-kind="methods">登录方式</button></div><button id="new-category-button" type="button" class="button primary">＋ 新建分类</button><form id="option-add-form" class="option-add-form"><input id="new-option-name" aria-label="新选项名称" placeholder="输入新名称，最多 40 个字符" required maxlength="40"><button class="button primary" type="submit">添加</button></form><p class="gate-hint">默认项和新增项都可以删除；已有账号正在使用的选项不可删除。修改立即保存，并随加密备份迁移。</p><div id="option-list"></div><div id="option-delete-panel" class="option-delete-panel" hidden><p id="option-delete-description"></p><div class="form-footer"><button class="button secondary" type="button" id="cancel-option-delete">取消</button><button class="button danger" type="button" id="confirm-option-delete">确认删除选项</button></div></div><p id="option-error" class="inline-error" role="alert"></p></dialog>
+  <nav class="mobile-nav" aria-label="主导航">
+    <button data-page="overview"><span class="tab-icon"><i data-icon="grid"></i></span>工作台</button>
+    <button data-page="accounts"><span class="tab-icon"><i data-icon="key"></i></span>账号</button>
+    <button data-page="notes"><span class="tab-icon"><i data-icon="note"></i></span>笔记</button>
+    <button data-page="settings"><span class="tab-icon"><i data-icon="settings"></i></span>设置</button>
+  </nav>
+  <dialog id="account-dialog" aria-labelledby="form-title">
+    <form id="account-form">
+      <div class="dialog-heading"><div><h2 id="form-title">添加一个账号</h2></div><button type="button" class="icon-button" id="close-form" aria-label="关闭">×</button></div>
+      <div class="account-form-body">
+        <fieldset class="account-form-group">
+          <legend>登录资料</legend>
+          <label>平台名称<input name="name" placeholder="例如：GitHub" required maxlength="60"></label>
+          <label>登录账号<input name="username" placeholder="邮箱、手机号或用户名" required maxlength="120"></label>
+          <div class="account-config-field"><div class="field-label-row"><label for="account-login-method">登录方式</label><button class="manage-options" type="button" data-manage-options="methods" aria-label="管理登录方式">管理</button></div><select id="account-login-method" name="method"></select></div>
+          <label>密码<input name="password" type="password" autocomplete="off" placeholder="第三方登录可留空" maxlength="200"></label>
+        </fieldset>
+        <fieldset class="account-form-group">
+          <legend>账号信息</legend>
+          <div class="account-config-field"><div class="field-label-row"><span id="account-category-label">所属分类</span><button class="manage-options" type="button" data-manage-options="categories" aria-label="管理所属分类">管理</button></div><select name="category" aria-label="所属分类" hidden></select><button type="button" id="form-category-button" class="form-category-button" aria-labelledby="account-category-label form-category-button">未分类</button></div>
+          <label>网站地址<input name="url" type="url" placeholder="https://example.com" maxlength="500"></label>
+          <label>手机号<input name="phone" type="tel" autocomplete="off" placeholder="可填写国家区号，留空也可以" maxlength="40"></label>
+          <label>备注<textarea name="note" placeholder="记录账号用途或其他提示…" rows="3" maxlength="1000"></textarea></label>
+          <label class="checkbox-label"><input type="checkbox" name="favorite">设为常用账号</label>
+        </fieldset>
+        <p class="form-note">账号内容仅在设备本地加密保存。切后台后锁定，解锁可继续编辑；关闭或刷新页面会丢失未保存内容。</p>
+        <p id="save-error" class="inline-error" role="alert"></p>
+      </div>
+      <div class="form-footer"><button type="button" class="button secondary" id="cancel-form">取消</button><button class="button primary" type="submit">加密并保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="reauth-dialog" aria-labelledby="reauth-title"><form id="reauth-form"><div class="dialog-heading"><div><h2 id="reauth-title">验证主密码</h2></div><button class="icon-button" type="button" id="cancel-reauth" aria-label="取消验证">×</button></div><p id="reauth-note" class="form-note"></p><label>主密码<input id="reauth-password" type="password" autocomplete="current-password" required maxlength="1024"></label><p id="reauth-error" class="inline-error" role="alert"></p><button id="reauth-submit" class="button primary" type="submit">验证并继续</button><button id="verified-copy" class="button primary" type="button" hidden>复制密码</button><p class="gate-hint">每次操作单独验证。复制后请留意系统剪贴板中的敏感内容。</p></form></dialog>
+  <dialog id="change-password-dialog" aria-labelledby="change-password-title"><form id="change-password-form"><div class="dialog-heading"><div><h2 id="change-password-title">修改主密码</h2></div><button type="button" class="icon-button" id="cancel-change-password" aria-label="取消修改主密码">×</button></div><p class="form-note">新密码只输入一次，至少 8 个字符。修改后本设备数据会重新加密，以前导出的备份仍需使用旧密码。</p><label>新主密码<input id="new-master-password" type="password" autocomplete="new-password" required minlength="8" maxlength="1024"></label><p id="change-password-error" class="inline-error" role="alert"></p><button class="button primary" type="submit">修改并重新加密</button></form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"><div class="dialog-heading"><div><h2 id="delete-title">确认删除这个账号？</h2></div><button class="icon-button" type="button" id="close-delete" aria-label="关闭删除确认">×</button></div><div class="delete-account-summary"><strong id="delete-account-name"></strong><small id="delete-account-username"></small></div><p id="delete-description" class="gate-hint">将从本设备的信息库中删除此账号，无法在应用内撤销。已导出的备份文件不受影响。</p><p id="delete-error" class="inline-error" role="alert"></p><div class="form-footer"><button class="button secondary" id="cancel-delete" type="button" autofocus>取消</button><button class="button danger" id="confirm-delete" type="button">确认删除</button></div></dialog>
+  <dialog id="category-picker" class="category-sheet" aria-labelledby="category-picker-title" data-view="select">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="dialog-heading">
+      <h2 id="category-picker-title" tabindex="-1">选择所属分类</h2>
+      <button type="button" id="category-manage" class="sheet-text-action">整理分类</button>
+      <button type="button" id="close-category-picker" class="icon-button" aria-label="关闭分类选择"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div id="category-browse">
+      <label class="category-search"><i data-icon="search"></i><input type="search" id="category-search" placeholder="搜索分类名称" aria-label="搜索分类名称" autocomplete="off"></label>
+      <div id="category-tree"></div>
+    </div>
+  </dialog>
+<dialog id="options-dialog" aria-labelledby="options-title"><div class="dialog-heading"><h2 id="options-title">管理登录方式</h2><button class="icon-button" type="button" id="close-options" aria-label="关闭选项管理">×</button></div><form id="option-add-form" class="option-add-form"><input id="new-option-name" aria-label="新选项名称" placeholder="输入新名称，最多 40 个字符" required maxlength="40"><button class="button primary" type="submit">添加</button></form><p class="gate-hint">默认项和新增项都可以删除；已有账号正在使用的选项不可删除。修改立即保存，并随加密备份迁移。</p><div id="option-list"></div><div id="option-delete-panel" class="option-delete-panel" hidden><p id="option-delete-description"></p><div class="form-footer"><button class="button secondary" type="button" id="cancel-option-delete">取消</button><button class="button danger" type="button" id="confirm-option-delete">确认删除选项</button></div></div><p id="option-error" class="inline-error" role="alert"></p></dialog>
   <input type="file" id="import-file" accept=".json,application/json" hidden>
-  <dialog id="import-dialog" aria-labelledby="import-title"><div class="dialog-heading"><div><span class="eyebrow">BRING YOUR DATA WITH YOU</span><h2 id="import-title">导入 JSON 备份</h2></div><button class="icon-button" id="close-import" aria-label="关闭导入">×</button></div><form id="import-decrypt-form"><p class="form-note">新备份的账号部分加密，笔记为普通 JSON；也支持旧整库加密备份。输入导出时的主密码，验证成功并确认后才替换本设备数据。</p><label>文件的主密码<input id="import-password" type="password" autocomplete="current-password" required maxlength="1024"></label><button class="button primary" id="decrypt-import">验证并预览</button></form><p id="import-error" class="inline-error" role="alert"></p><div id="import-preview" hidden><div id="import-summary" class="note-box"></div><p class="gate-hint" id="import-policy"></p><label class="checkbox-label"><input type="checkbox" id="import-confirm">我已导出当前数据，或无需保留当前数据</label><div class="form-footer"><button class="button secondary" data-action="export" id="export-before-import">先导出当前备份</button><button class="button primary" id="confirm-import" disabled>确认替换并导入</button></div></div></dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title"><div class="dialog-heading"><div><h2 id="import-title">导入 JSON 备份</h2></div><button class="icon-button" id="close-import" aria-label="关闭导入">×</button></div><form id="import-decrypt-form"><p class="form-note">新备份的账号部分加密，笔记为普通 JSON；也支持旧整库加密备份。输入导出时的主密码，验证成功并确认后才替换本设备数据。</p><label>文件的主密码<input id="import-password" type="password" autocomplete="current-password" required maxlength="1024"></label><button class="button primary" id="decrypt-import">验证并预览</button></form><p id="import-error" class="inline-error" role="alert"></p><div id="import-preview" hidden><div id="import-summary" class="note-box"></div><p class="gate-hint" id="import-policy"></p><label class="checkbox-label"><input type="checkbox" id="import-confirm">我已导出当前数据，或无需保留当前数据</label><div class="form-footer"><button class="button secondary" data-action="export" id="export-before-import">先导出当前备份</button><button class="button primary" id="confirm-import" disabled>确认替换并导入</button></div></div></dialog>
   <div id="toast" role="status"></div>
 </body>
 </html>

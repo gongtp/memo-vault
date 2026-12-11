@@ -1,5 +1,5 @@
 import {IndexedVaultStore,DEFAULT_PASSWORD,ITERATIONS,deriveKey,encryptAccounts,decryptVault,validateEnvelope,validateAccounts,validateOptions,validateSettings,ConflictError,LockedError} from './vault.mjs';
-import {validateNoteData,normalizeDocuments} from './notes-model.mjs';
+import {validateNoteData,normalizeDocuments,getOrCreateNoteTag} from './notes-model.mjs';
 
 const defaults=()=>({accounts:true,notes:false});
 const empty=()=>({notes:[],tags:[]});
@@ -173,13 +173,18 @@ export class ModuleVault {
       await this.#commit(next,generation);this.#notes=notes;
     },true);
   }
+  async createTag(name){
+    let tag;
+    await this.mutateNotes(data=>{
+      tag=getOrCreateNoteTag(data.tags,name);
+      return data;
+    });
+    return tag;
+  }
   saveNote(note,tagNames){
     const snapshot=structuredClone(note),names=tagNames===undefined?undefined:[...tagNames];
     return this.mutateNotes(data=>{
-      if(names)snapshot.tagIds=[...new Set(names.map(n=>n.trim()).filter(Boolean).map(name=>{
-        let tag=data.tags.find(t=>t.name.toLocaleLowerCase()===name.toLocaleLowerCase());
-        if(!tag){tag={id:crypto.randomUUID(),name};data.tags.push(tag);}return tag.id;
-      }))];
+      if(names)snapshot.tagIds=[...new Set(names.map(n=>n.trim()).filter(Boolean).map(name=>getOrCreateNoteTag(data.tags,name).id))];
       const index=data.notes.findIndex(n=>n.id===snapshot.id);if(index<0)data.notes.push(snapshot);else data.notes[index]=snapshot;return data;
     });
   }

@@ -1,15 +1,22 @@
-import {test} from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {runInNewContext} from 'node:vm';
+import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
+
 const source=await readFile(new URL('../app.js',import.meta.url),'utf8');
-const code=source.slice(source.indexOf('function setCategoryView('),source.indexOf("$('form-category-button').onclick"));
-test('分类面板在选择、管理、编辑之间原地切换，保留层级展开和管理滚动位置',()=>{
- const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{value:'',scrollTop:0,setAttribute(){},focus(){}});return nodes.get(id);};
- const ctx={$:get,session:{unlocked:true,options:{categories:['工作','开发'],categoryParents:[{name:'开发',parent:'工作'}]}},accounts:[{category:'开发'}],categoryPickerMode:'filter',categoryEditing:'开发',categoryView:'select',categoryScroll:0,filter:'category:开发',expandedCategories:new Set(['工作']),escapeHTML:String,icon:()=>'<svg></svg>',document:{querySelector:get}};
- runInNewContext(code,ctx);ctx.renderCategoryPicker();assert.equal(get('category-picker-title').textContent,'选择分类');assert.equal(get('.category-search').hidden,true);assert.match(get('category-tree').innerHTML,/data-category-choice="开发"/);
- ctx.setCategoryView('manage');assert.equal(get('category-manage').textContent,'完成');assert.match(get('category-tree').innerHTML,/data-category-add="工作"/);assert.match(get('category-tree').innerHTML,/data-category-more="开发"/);
- get('category-tree').scrollTop=160;ctx.setCategoryView('edit');assert.equal(get('category-editor-form').hidden,false);assert.equal(get('category-browse').hidden,true);
- get('category-tree').scrollTop=0;ctx.setCategoryView('manage');assert.equal(get('category-tree').scrollTop,160);assert.equal(get('category-editor-form').hidden,true);
- ctx.setCategoryView('select');assert.equal(get('category-back').hidden,true);assert.match(get('category-tree').innerHTML,/category-choice chosen/);
+const code=source.slice(source.indexOf('function renderCategoryPicker(){'),source.indexOf("$('form-category-button').onclick"));
+test('账号表单选择所属分类时可搜索子项、显示上级并保留所选项',()=>{
+ const tree={},search={value:''},form={elements:{category:{value:'开发'}}};
+ const nodes={'category-tree':tree,'category-search':search,'account-form':form};
+ const ctx={
+  $:id=>nodes[id],session:{unlocked:true,options:{categories:['工作','开发','个人'],categoryParents:[{name:'开发',parent:'工作'}]}},
+  accounts:[{category:'工作'},{category:'开发'}],expandedCategories:new Set(),escapeHTML:String,icon:()=>''
+ };
+ runInNewContext(code,ctx);ctx.renderCategoryPicker();
+ assert.match(tree.innerHTML,/data-category-choice="工作"[^>]*><span[^>]*>工作<\/span><small aria-label="2 个账号"/);
+ search.value='开发';ctx.renderCategoryPicker();
+ assert.match(tree.innerHTML,/data-category-choice="开发" aria-pressed="true"/);
+ assert.match(tree.innerHTML,/data-category-choice="工作"/);
+ assert.doesNotMatch(tree.innerHTML,/data-category-choice="个人"/);
+ search.value='未知';ctx.renderCategoryPicker();assert.match(tree.innerHTML,/没有找到匹配的分类/);
 });

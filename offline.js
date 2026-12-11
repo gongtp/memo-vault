@@ -1,10 +1,7 @@
 // Only application readiness is tracked here; this module never accesses vault data.
 const panel=document.createElement('details');panel.className='offline-panel';
 panel.innerHTML='<summary><span class="offline-dot" aria-hidden="true"></span><span id="offline-status" role="status">正在检查离线准备状态…</span><span class="offline-more">详情</span></summary><div class="offline-details"><p id="offline-description"></p><p id="offline-install-help"></p><p id="offline-update" hidden>新版本已下载。请先保存内容，再关闭所有本应用窗口（含 Safari 标签页），重新从主屏幕打开以启用更新。不会自动刷新当前编辑。</p><p id="offline-error" class="inline-error" role="alert"></p><button type="button" class="button secondary" id="offline-retry">检查 / 重试离线准备</button><p class="offline-footnote">离线缓存只保存程序，不是数据备份。请继续定期导出备份。系统清理网站数据后，需要重新联网准备。</p></div>';
-const card=document.createElement('section');card.className='setting-card offline-card';
-card.innerHTML='<h2>离线使用</h2><p>首次联网准备完成后，就能从主屏幕离线打开、解锁和记录。</p>';
-card.append(panel);
-export function mountOfflineSettings(container){container.append(card);}
+export function mountOfflineSettings(container){container.append(panel);}
 const $=id=>panel.querySelector('#'+id);
 const base=new URL('./',import.meta.url),workerURL=new URL('sw.js',base).href;
 let registration=null,checking=false,lastCheck=0,hasReady=false;
